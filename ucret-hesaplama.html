@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Avukatlık ücreti ve yargılama giderleri hesaplama (2026–2027) | Av. Cihan AY</title>
-<meta name="description" content="2026-2027 Avukatlık Asgari Ücret Tarifesi'ne göre avukatlık ücreti, harçlar ve HMK m. 323 kapsamındaki yargılama giderlerini kalem kalem hesaplayın. 2026 ve 2027 harç tarifesi seçilebilir.">
+<meta name="description" content="2026-2027 Avukatlık Asgari Ücret Tarifesi'ne göre avukatlık ücreti, harçlar ve HMK m. 323 kapsamındaki yargılama giderlerini kalem kalem hesaplayın. 2026 ve 2027 tarifesi seçilebilir.">
 <meta name="theme-color" content="#050b1d">
 <link rel="canonical" href="https://www.avcihanay.com.tr/ucret-hesaplama.html">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -28,9 +28,9 @@ footer{color:var(--mute);font-size:13px;margin-top:48px}</style></head>
 <p>Dört adımda hesaplayın: tarife yılını ve işlemi seçin, dava değerini girin, yargılama giderlerini tahmin edin. Sonuç; avukatlık ücreti, harçlar ve Hukuk Muhakemeleri Kanunu (HMK) m. 323 kapsamındaki giderler olarak ayrı ayrı gösterilir.</p>
 
 <section class="step"><h2><span>1.</span>Tarife yılı</h2>
-<div class="g"><label>Harç ve gider tarifesi<select id="yr"><option value="2026">2026 (yürürlükteki tarife)</option><option value="2027">2027 (tahmini)</option></select></label>
-<label id="rtw" hidden>Harç artış oranı (%) <small>2026 tutarları bu oranla artırılır</small><input id="rt" type="number" min="0" step="0.01" value="27.83" inputmode="decimal"></label></div>
-<div class="box" id="yn" hidden><b>2027 harçları tahminidir.</b> Varsayılan oran, 599 sıra no.lu VUK Genel Tebliği ile ilan edilen %27,83’lük yeniden değerleme oranıdır. Cumhurbaşkanı maktu harçlarda farklı bir oran belirleyebilir (2026’da %18,95 uygulandı). 2027 Harçlar Kanunu Genel Tebliği yayımlandığında oranı güncelleyin. Nispi harç oranları (binde 68,31 ve binde 5) değişmez. Gider avansı tarifesini Adalet Bakanlığı ayrıca belirler; 4. adımdaki tutarı ona göre düzeltin.</div></section>
+<div class="g"><label>Harç ve gider tarifesi<select id="yr"><option value="2026">2026</option><option value="2027">2027</option></select></label>
+<label id="rtw" hidden>Harç artış oranı (%) <small>2026 harçları bu oranla artırılır</small><input id="rt" type="number" min="0" step="0.01" value="27.83" inputmode="decimal"></label></div>
+<div class="box" id="yn" hidden><b>2027 harçları tahminidir.</b> Varsayılan oran %27,83’lük yeniden değerleme oranıdır; Cumhurbaşkanı farklı bir oran belirleyebilir. Gider avansı, tanık ve bilirkişi tutarları ise 26 Aralık 2026 tarihli ve 33472 sayılı Resmî Gazete’ye göredir (yürürlük: 1 Ocak 2027).</div></section>
 
 <section class="step"><h2><span>2.</span>Mahkeme veya işlem</h2>
 <label>Ara <small>ör. asliye ceza, ticaret, iş, icra, istinaf, danışma</small><input id="s" type="search" placeholder="Aramak için yazın…" autocomplete="off"></label>
@@ -42,36 +42,47 @@ footer{color:var(--mute);font-size:13px;margin-top:48px}</style></head>
 <label class="ck"><input id="y" type="checkbox"><span>Dava, ön inceleme tutanağı imzalanmadan sona erdi (feragat, kabul, sulh): karşı taraf vekâlet ücreti yarıya iner (Tarife m. 6)</span></label></section>
 
 <section class="step"><h2><span>4.</span>Yargılama giderleri (HMK m. 323)</h2>
-<p>Harçlar otomatik hesaplanır. Aşağıdaki kalemleri dosyanıza göre tahmini olarak girin; boş bıraktıklarınız hesaba katılmaz.</p>
-<div class="g"><label>Tebligat ve posta gider avansı (TL) <small>Dava açarken yatırılır (HMK m. 120)</small><input id="g" type="number" min="0" step="any" value="530" inputmode="decimal"></label>
-<label>Bilirkişi ücreti (TL)<input id="bi" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
+<p>Harçlar ve hukuk davalarında gider avansı otomatik hesaplanır. Diğer kalemleri dosyanıza göre girin.</p>
+<div class="g"><label>Taraf sayısı (davacı ve davalılar) <small>Gider avansı: taraf × 5 tebligat + sabit tutar</small><input id="g" type="number" min="2" step="1" value="2" inputmode="numeric"></label>
+<label>Tebligat ücreti (TL) <small>Güncel PTT ücretini kontrol edin</small><input id="tu" type="number" min="0" step="any" value="265" inputmode="decimal"></label>
+<label>Bilirkişi sayısı <small>Mahkemeye göre asgari tarife ücreti</small><input id="bi" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+<label>Tanık sayısı <small>Tanık başına tarifedeki üst sınır</small><input id="ta" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
 <label>Keşif giderleri (TL) <small>Keşif harcı, araç ve işçilik</small><input id="ke" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
-<label>Tanık giderleri (TL)<input id="ta" type="number" min="0" step="any" value="0" inputmode="decimal"></label>
-<label>Diğer giderler (TL) <small>İlan, vekâletname suret harcı vb.</small><input id="d" type="number" min="0" step="any" value="0" inputmode="decimal"></label></div></section>
+<label>Diğer giderler (TL) <small>İlan, tanık yol gideri; icra ve idari yargıda posta gideri</small><input id="d" type="number" min="0" step="any" value="0" inputmode="decimal"></label></div></section>
 
 <h2 style="margin-top:34px">Sonuç</h2>
 <table id="t"></table>
-<p class="n">Dayanak: 2026-2027 Avukatlık Asgari Ücret Tarifesi (3 Kasım 2026 tarihli ve 33419 sayılı Resmî Gazete). 2026 harç tutarları yürürlükteki tarifedir; 2027 tutarları, resmî tebliğ yayımlanana kadar tahminidir ve kuruş yuvarlaması tebliğdekinden farklı çıkabilir. Hesap bilgilendirme amaçlıdır; kesin tutar için resmî metne bakınız.</p>
-<details><summary>Tarifenin tam tablosu (2026–2027)</summary><div id="tar"></div></details>
+<p class="n">Dayanak: 2026-2027 Avukatlık Asgari Ücret Tarifesi (3 Kasım 2026 tarihli ve 33419 sayılı Resmî Gazete); HMK Gider Avansı ve Tanık Ücret Tarifeleri ile Bilirkişilik Asgari Ücret Tarifesi. 2027 harç tutarları resmî tebliğ yayımlanana kadar tahminidir. Hesap bilgilendirme amaçlıdır; kesin tutar için resmî metne bakınız.</p>
+<details><summary>Avukatlık ücreti tarifesinin tam tablosu (2026–2027)</summary><div id="tar"></div></details>
 
 <h2>Bilmeniz gerekenler</h2>
 <p>Avukatlık ücreti taraflarca serbestçe belirlenir, ancak tarifedeki tutarın altında olamaz. Burada gösterilen tutar bir <b>alt sınırdır</b>, teklif veya sözleşme değildir. Davayı kaybeden tarafa yüklenen vekâlet ücreti tarifedeki tutardan az, üç katından çok olamaz ve kabul veya ret edilen miktarı geçemez. Konusu para olan davalarda ücret nispi tarifeye göre hesaplanır, ancak mahkemenin maktu ücretinin altına düşemez. Devam eden davalarda hüküm tarihinde yürürlükte olan tarife esas alınır.</p>
-<p><b>Yargılama giderleri hakkında:</b> HMK m. 323’e göre yargılama giderleri; harçları, tebligat ve posta giderlerini, bilirkişi, tanık ve keşif giderlerini, vekâlet ücretini ve benzeri kalemleri kapsar. Davacı, dava açarken tahmini giderler için gider avansı yatırır (HMK m. 120). Yargılama sonunda giderler, kural olarak haksız çıkan tarafa yükletilir (HMK m. 326). Bilirkişi, keşif ve tanık giderleri dosyaya göre değişir; bu sayfa bunları sizin girdiğiniz tahmini tutarlarla toplar.</p>
-<p><b>Mahkeme adları hakkında:</b> Tarifede asliye hukuk, asliye ceza, asliye ticaret, iş ve aile mahkemeleri ayrı satırlar değildir; hepsi “Asliye Mahkemeleri” başlığı altında aynı tutara tabidir. İş mahkemelerinde de uygulamada bu tutar esas alınır. Kolay bulunsun diye listede ayrı ayrı gösterilmiştir.</p>
+<p><b>Yargılama giderleri hakkında:</b> HMK m. 323’e göre yargılama giderleri; harçları, tebligat ve posta giderlerini, bilirkişi, tanık ve keşif giderlerini, vekâlet ücretini ve benzeri kalemleri kapsar. Davacı, dava açarken gider avansı yatırır (HMK m. 120). Yargılama sonunda giderler, kural olarak haksız çıkan tarafa yükletilir (HMK m. 326). Bilirkişi ücreti görevlendirme tarihindeki tarifeye göre belirlenir ve mahkeme tarafından artırılıp azaltılabilir.</p>
+<p><b>Mahkeme adları hakkında:</b> Avukatlık ücreti tarifesinde asliye hukuk, asliye ceza, asliye ticaret, iş ve aile mahkemeleri “Asliye Mahkemeleri” başlığı altında aynı tutara tabidir. Kolay bulunsun diye listede ayrı ayrı gösterilmiştir.</p>
 <a class="btn" href="/#iletisim">Ön görüşme talep edin</a>
 <footer>© 2026 Av. Cihan AY. Bu sayfadaki hesaplamalar genel bilgilendirme amaçlıdır, hukuki tavsiye niteliği taşımaz ve avukat–müvekkil ilişkisi kurmaz.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id),num=id=>+$(id).value||0,R2=x=>Math.round(x*100)/100;
-/* 2026 harç tarifesi (yürürlükte). Binde 68,31 nispi harç ve binde 5 icra harcı oranları yıllık güncellemeden etkilenmez. */
+/* 2026 harç tarifesi. Binde 68,31 nispi harç ve binde 5 icra harcı oranları yıllık güncellemeden etkilenmez. */
 const B={bas:732,basS:335.2,mk:732},OR=0.06831,IC=0.005;
-/* 2027 resmî harç tutarları yayımlandığında şunu doldurun: const H27={bas:...,basS:...,mk:...}; Yayımlanana kadar null kalsın. */
+/* 2027 resmî harç tutarları yayımlandığında şunu doldurun: const H27={bas:...,basS:...,mk:...}; */
 const H27=null;
+/* Gider avansı sabit tutarı, tanık üst sınırı ve bilirkişi ücretleri.
+   bk sırası: 0 sulh/tüketici/icra, 1 aile/iş, 2 asliye hukuk/idare, 3 ticaret/fikri, 4 istinaf, 5 Yargıtay/Danıştay */
+const GT={"2026":{sabit:530,tanik:200,bk:[2200,2800,3600,4100,4200,5100]},
+ "2027":{sabit:700,tanik:260,bk:[3000,3600,4600,5300,5400,6600]}};
+function grup(ad){
+ if(/^(Aile|İş mahkemesi)/.test(ad))return 1;
+ if(/^(Asliye ticaret|Fikri)/.test(ad))return 3;
+ if(/^Danıştay, ilk/.test(ad))return 5;
+ if(/^(Sulh|Ortaklığın|Tüketici|İcra|Tahliye)/.test(ad))return 0;
+ return 2}
 let T=null,TL="";
 function tarife(){const y=$("yr").value;
- if(y==="2027"&&H27){T={bas:H27.bas,basS:H27.basS,mk:H27.mk,or:OR,ic:IC};TL="2027 (resmî)"}
- else if(y==="2027"){const o=num("rt"),f=1+o/100;T={bas:R2(B.bas*f),basS:R2(B.basS*f),mk:R2(B.mk*f),or:OR,ic:IC};TL="2027 (tahmini, %"+String(o).replace(".",",")+" artışlı)"}
- else{T={bas:B.bas,basS:B.basS,mk:B.mk,or:OR,ic:IC};TL="2026"}}
+ if(y==="2027"&&H27){T={...H27};TL="2027"}
+ else if(y==="2027"){const o=num("rt"),f=1+o/100;T={bas:R2(B.bas*f),basS:R2(B.basS*f),mk:R2(B.mk*f)};TL="2027, harçlar %"+String(o).replace(".",",")+" artışlı tahmin;"}
+ else{T={...B};TL="2026"}}
 const TIERS=[[8e5,.16],[8e5,.15],[1.6e6,.14],[1.6e6,.13],[2.4e6,.11],[3.2e6,.08],[4e6,.05],[4.8e6,.03],[5.6e6,.02],[Infinity,.01]];
 /* [grup, ad, maktu, nispi (1: konusu para ise üçüncü kısım, 2: arabuluculuk anlaşması), harç (a asliye, s sulh/icra mah., i icra dairesi, d idari, n yok, x hesaplanmaz), bayraklar (k: karşı vekâlet, eNNNN: ek saat ücreti)] */
 const J=[];const A=(g,r)=>r.forEach(x=>J.push([g,...x]));
@@ -84,7 +95,7 @@ A("Hukuk mahkemeleri",[
 ["Tüketici mahkemesi",30000,1,"a","k"],
 ["Tüketici mahkemesi: kredi taksidi/faizi uyarlama davası",26000,0,"a","k"],
 ["Fikri ve sınai haklar mahkemesi",70000,1,"a","k"],
-["Ortaklığın giderilmesi ve taksim davası",52000,0,"a","k"]]);
+["Ortaklığın giderilmesi ve taksim davası",52000,0,"s","k"]]);
 A("Ceza yargılaması",[
 ["Ceza soruşturma evresi (savcılık, kolluk, ifade)",15000,0,"n",""],
 ["Sulh ceza hâkimliği",23000,0,"n",""],
@@ -135,7 +146,7 @@ A("Danışma ve belgeler",[
 ["Tüzük, yönetmelik, miras sözleşmesi, vasiyetname, vakıf senedi hazırlanması",40000,0,"n",""],
 ["Şirket ana sözleşmesi, şirket devir ve birleşmesi gibi ticari sözleşmeler",27000,0,"n",""],
 ["Arabuluculuk: anlaşmazlıkla sonuçlanırsa (taraf vekili)",10000,0,"n",""],
-["Arabuluculuk: anlaşma belgesi imzalanırsa (konusu para olan işler)",12500,2,"n","" ]]);
+["Arabuluculuk: anlaşma belgesi imzalanırsa (konusu para olan işler)",12500,2,"n",""]]);
 A("İş takibi (dava dışı)",[
 ["Belgelendirme, ödeme aşamasındaki paranın tahsili, belge örneği çıkarılması",7500,0,"n",""],
 ["Hakkın doğumu, tespiti, tescili, nakli, değiştirilmesi, sona erdirilmesi veya korunması",15000,0,"n",""],
@@ -152,22 +163,22 @@ A("Sözleşmeli avukatlık (aylık)",[
 const ex=j=>+((/e(\d+)/.exec(j[5])||[])[1]||0),kv=j=>/k/.test(j[5]);
 function nispi(v){let r=v,s=0;for(const[w,o]of TIERS){const x=Math.min(r,w);s+=x*o;r-=x;if(r<=0)break}return s}
 function fmt(n){return n.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL"}
-function calc(i,v,g,x,q,y){
- const j=J[i],ad=j[1],mk=j[2],np=j[3],h=j[4],e=ex(j);let uc=mk,yo="Maktu (tarifedeki sabit tutar)";
+function calc(i,v,q,y){
+ const j=J[i],ad=j[1],mk=j[2],np=j[3],h=j[4],e=ex(j),G=GT[$("yr").value];let uc=mk,yo="Maktu (tarifedeki sabit tutar)";
  if(e){q=Math.max(1,Math.floor(q)||1);uc=mk+(q-1)*e;yo=q>1?"İlk saat "+fmt(mk)+" + "+(q-1)+" ek saat × "+fmt(e):"İlk saat"}
  else if(np===1&&v>0){const n=nispi(v);if(n>mk){uc=n;yo="Nispi, dilimli hesap (Tarife üçüncü kısım): "+fmt(n)}else yo="Nispi hesap ("+fmt(n)+") maktu tabanın altında kaldığı için maktu esas alındı"}
  else if(np===2){if(v>0&&v>62500){uc=nispi(v)*1.25;yo="Nispi ücretin dörtte bir fazlası: "+fmt(nispi(v))+" × 1,25"}else yo="62.500 TL’ye kadar anlaşmalarda maktu 10.000 TL’nin dörtte bir fazlası"}
  if(v>0&&(np===2||ad.indexOf("Arabuluculuk")===0))uc=Math.min(uc,v);
- const k=kv(j),kb=v>0?Math.min(uc,v):uc,km=v>0?Math.min(uc*3,v):uc*3,f=y?.5:1,hc=[],so=[],ac=[],sg=[];
- if(h==="a"||h==="s"){hc.push(["Başvurma harcı",h==="s"?T.basS:T.bas]);
-  if(v>0){const n=Math.max(v*T.or,T.mk),pe=Math.max(n/4,T.mk);hc.push(["Peşin karar ve ilam harcı (nispi harcın 1/4’ü, en az maktu harç)",pe]);if(n-pe>0.005)so.push(["Kalan karar ve ilam harcı, karar sonrası",n-pe])}
-  else hc.push(["Maktu karar ve ilam harcı",T.mk])}
- if(h==="i"){hc.push(["İcraya başvurma harcı",T.mk]);if(v>0)hc.push(["Peşin harç (binde 5)",v*T.ic])}
- if(h==="d"){hc.push(["Başvurma harcı",T.bas]);hc.push(["Maktu karar harcı (idari yargıda dava türüne göre değişir, tahmini)",T.mk])}
- const gider=h==="a"||h==="s"||h==="i"||h==="d";
- ac.push(...hc);
- if(gider){if(g>0)ac.push(["Tebligat ve posta gider avansı (tahmini)",g]);
-  [["Bilirkişi ücreti",x.bi],["Keşif giderleri",x.ke],["Tanık giderleri",x.ta],["Diğer giderler",x.di]].forEach(a=>{if(a[1]>0)sg.push([a[0]+" (tahmini)",a[1]])})}
+ const k=kv(j),kb=v>0?Math.min(uc,v):uc,km=v>0?Math.min(uc*3,v):uc*3,f=y?.5:1,so=[],ac=[],sg=[];
+ if(h==="a"||h==="s"){ac.push(["Başvurma harcı",h==="s"?T.basS:T.bas]);
+  if(v>0){const n=Math.max(v*OR,T.mk),pe=Math.max(n/4,T.mk);ac.push(["Peşin karar ve ilam harcı (nispi harcın 1/4’ü, en az maktu harç)",pe]);if(n-pe>0.005)so.push(["Kalan karar ve ilam harcı, karar sonrası",n-pe])}
+  else ac.push(["Maktu karar ve ilam harcı",T.mk]);
+  const taraf=Math.max(2,Math.floor(num("g"))||2);
+  ac.push(["Gider avansı ("+taraf+" taraf)",taraf*5*num("tu")+G.sabit])}
+ if(h==="i"){ac.push(["İcraya başvurma harcı",T.mk]);if(v>0)ac.push(["Peşin harç (binde 5)",v*IC])}
+ if(h==="d"){ac.push(["Başvurma harcı",T.bas]);ac.push(["Maktu karar harcı (dava türüne göre değişir, tahmini)",T.mk])}
+ if(h==="a"||h==="s"||h==="i"||h==="d")
+  [["Bilirkişi ücreti",Math.floor(num("bi"))*G.bk[grup(ad)]],["Keşif giderleri",num("ke")],["Tanık giderleri",Math.floor(num("ta"))*G.tanik],["Diğer giderler",num("d")]].forEach(a=>{if(a[1]>0)sg.push([a[0]+" (tahmini)",a[1]])});
  const ta=ac.reduce((a,b)=>a+b[1],0),st=sg.reduce((a,b)=>a+b[1],0);
  return{ad,uc,yo,k,kb:kb*f,km:km*f,ac,sg,so,ta,st,h,y,tpl:uc+ta+st}}
 const sel=$("i"),nm=s=>s.toLocaleLowerCase("tr");
@@ -178,23 +189,24 @@ function row(c,a,b){return"<tr"+(c?' class="'+c+'"':"")+"><td>"+a+"</td><td>"+(b
 function render(){
  tarife();const y27=$("yr").value==="2027";$("rtw").hidden=!y27||!!H27;$("yn").hidden=!y27||!!H27;
  if(sel.value===""){$("t").innerHTML='<tr><td><small>Aramanıza uyan işlem bulunamadı.</small></td></tr>';return}
- const j=J[+sel.value];$("qw").hidden=!ex(j);
- const r=calc(+sel.value,num("v"),num("g"),{bi:num("bi"),ke:num("ke"),ta:num("ta"),di:num("d")},+$("q").value||1,$("y").checked);
+ $("qw").hidden=!ex(J[+sel.value]);
+ const r=calc(+sel.value,num("v"),+$("q").value||1,$("y").checked);
  let h=row("h","Avukatlık ücreti (asgari)")+"<tr><td>"+r.ad+"<br><small>"+r.yo+"</small></td><td>"+fmt(r.uc)+"</td></tr>";
  if(r.h==="x")h+=row("h","Harç ve yargılama giderleri")+'<tr><td colspan="2"><small>Bu işlem için harç ve gider tutarı bu sayfada hesaplanmaz; ofisimizle görüşerek öğrenebilirsiniz.</small></td></tr>';
  else{h+=row("h","Dava açılırken yatırılacaklar <small>("+TL+" tarifesi)</small>");
-  h+=r.ac.length?r.ac.map(x=>row("",x[0],x[1])).join("")+row("t","Toplam",r.ta):'<tr><td colspan="2"><small>Bu işte dava açılırken yatırılacak harç yoktur. Yargılama giderleri (bilirkişi, tebligat vb.) dosyaya göre ayrıca doğabilir.</small></td></tr>';
+  h+=r.ac.length?r.ac.map(x=>row("",x[0],x[1])).join("")+row("t","Toplam",r.ta):'<tr><td colspan="2"><small>Bu işte dava açılırken yatırılacak harç yoktur. Yargılama giderleri dosyaya göre ayrıca doğabilir.</small></td></tr>';
   if(r.sg.length)h+=row("h","Yargılama sırasında doğabilecek giderler")+r.sg.map(x=>row("",x[0],x[1])).join("")+row("t","Toplam",r.st)}
  if(r.k){h+=row("h","Davayı kaybeden tarafa yüklenebilecekler")+r.so.map(x=>row("",x[0],x[1])).join("")+row("","Karşı taraf vekâlet ücreti, alt sınır"+(r.y?" (yarıya inmiş)":""),r.kb)+row("","Karşı taraf vekâlet ücreti, üst sınır (3 katı, kabul/ret miktarını geçemez)",r.km)+'<tr><td colspan="2"><small>Haksız çıkan taraf, haklı tarafın yargılama giderlerini de ödemekle yükümlüdür (HMK m. 326).</small></td></tr>'}
  h+=row("h","Özet")+row("","Avukatlık ücreti",r.uc);
  if(r.h!=="x"){if(r.ac.length)h+=row("","Dava açılırken yatırılacaklar",r.ta);if(r.sg.length)h+=row("","Yargılama sırasında doğabilecek giderler",r.st)}
  h+=row("g2","Toplam tahmini maliyet",r.h==="x"?r.uc:r.tpl);
  $("t").innerHTML=h}
-function tablo(){let h="",gr="";J.forEach(j=>{if(j[0]!==gr){if(gr)h+="</table>";gr=j[0];h+="<h3 style='font:400 18px Fraunces,Georgia,serif;color:var(--acc);margin:22px 0 0'>"+gr+"</h3><table>"}h+="<tr><td>"+j[1]+(j[3]===1?" <small>(konusu para ise nispi)</small>":"")+"</td><td>"+fmt(j[2])+"</td></tr>"});
- h+="</table><h3 style='font:400 18px Fraunces,Georgia,serif;color:var(--acc);margin:22px 0 0'>Nispi tarife (konusu para olan işler)</h3><table>";
- let lo=0;TIERS.forEach(([w,o],n)=>{h+="<tr><td>"+(n==0?"İlk "+fmt(w).replace(",00",""):w===Infinity?fmt(lo).replace(",00","")+"’dan yukarısı":"Sonra gelen "+fmt(w).replace(",00",""))+"</td><td>%"+(o*100)+"</td></tr>";lo+=w});$("tar").innerHTML=h+"</table>"}
+function tablo(){let h="",gr="";const bas=t=>"<h3 style='font:400 18px Fraunces,Georgia,serif;color:var(--acc);margin:22px 0 0'>"+t+"</h3><table>";
+ J.forEach(j=>{if(j[0]!==gr){if(gr)h+="</table>";gr=j[0];h+=bas(gr)}h+="<tr><td>"+j[1]+(j[3]===1?" <small>(konusu para ise nispi)</small>":"")+"</td><td>"+fmt(j[2])+"</td></tr>"});
+ h+="</table>"+bas("Nispi tarife (konusu para olan işler)");
+ let lo=0;TIERS.forEach(([w,o],n)=>{h+="<tr><td>"+(n==0?"İlk "+fmt(w).replace(",00",""):w===Infinity?fmt(lo).replace(",00","")+"’dan yukarısı":"Sonra gelen "+fmt(w).replace(",00",""))+"</td><td>%"+Math.round(o*100)+"</td></tr>";lo+=w});$("tar").innerHTML=h+"</table>"}
 $("yr").value=new Date().getFullYear()>=2027?"2027":"2026";
 fill("");sel.value=J.findIndex(j=>j[1].startsWith("Asliye hukuk"));tablo();
 $("s").addEventListener("input",e=>{fill(e.target.value.trim());render()});
-["yr","rt","i","v","g","bi","ke","ta","d","q","y"].forEach(x=>$(x).addEventListener("input",render));render();
+["yr","rt","i","v","g","tu","bi","ke","ta","d","q","y"].forEach(x=>$(x).addEventListener("input",render));render();
 </script></body></html>
