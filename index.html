@@ -359,7 +359,7 @@ const isEn=t=>!/[çğıöşüÇĞİÖŞÜ]/.test(t)&&/\b(the|and|my|please|need|
 function add(role,text){const d=document.createElement('div');d.className='m '+(role==='u'?'u':'b');d.textContent=text;cm.appendChild(d);cm.scrollTop=cm.scrollHeight;return d}
 function typing(){const d=document.createElement('div');d.className='m b';d.innerHTML='<span class="typ"><i></i><i></i><i></i></span>';cm.appendChild(d);cm.scrollTop=cm.scrollHeight;return d}
 function chips(list){cc.innerHTML='';list.forEach(([label,fn,pri])=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(pri)b.className='pri';b.onclick=fn;cc.appendChild(b)})}
-function mainChips(){chips([[T('Görüşme talep edin','Request a consultation'),lead,true],[T('Çalışma alanları','Practice areas'),()=>ask(T('Hangi alanlarda hizmet veriyorsunuz?','Which areas of law do you cover?'))]])}
+function mainChips(fee){chips([...(fee?[[T('Ücret hesaplama','Fee calculator'),()=>window.open('/ucret-hesaplama.html','_blank'),true]]:[]),[T('Görüşme talep edin','Request a consultation'),lead,true],[T('Çalışma alanları','Practice areas'),()=>ask(T('Hangi alanlarda hizmet veriyorsunuz?','Which areas of law do you cover?'))]])}
 function startChips(){chips([['Boşanma ve velayet',()=>ask('Boşanma ve velayet konusunda bilgi almak istiyorum.')],['Ceza davası',()=>ask('Bir ceza davası hakkında bilgi almak istiyorum.')],['İş hukuku',()=>ask('İşten çıkarıldım, haklarımı öğrenmek istiyorum.')],['Randevu almak istiyorum',lead,true],['Ücret hesaplama',()=>{location.href='/ucret-hesaplama.html'}],['English',()=>ask('Hello, I need legal advice about Turkish law.')]])}
 function openC(){cw.classList.add('open');cp.hidden=false;cb.hidden=true;
 if(!started){started=true;add('b','Merhaba ben CihanAİ, Av. Cihan AY\'ın kişisel dijital asistanı, hoş geldiniz. Bir yapay zekâ asistanıyım; size nasıl yardımcı olabilirim?');startChips()}
@@ -368,10 +368,10 @@ function closeC(){cw.classList.remove('open');cp.hidden=true}
 async function ask(text){
 text=String(text||'').trim();if(busy||!text)return;
 if(n>=20){add('b',T('Çok sayıda mesaj gönderdiniz. Lütfen görüşme talep edin.','You have sent many messages. Please request a consultation.'));mainChips();return}
-n++;en=isEn(text);add('u',text);hist.push({role:'user',content:text});ci.value='';cc.innerHTML='';busy=true;const t=typing();
-try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const j=await r.json();if(!r.ok||!j.answer)throw 0;t.remove();add('b',j.answer);hist.push({role:'assistant',content:j.answer})}
+n++;let fee=false;en=isEn(text);add('u',text);hist.push({role:'user',content:text});ci.value='';cc.innerHTML='';busy=true;const t=typing();
+try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const j=await r.json();if(!r.ok||!j.answer)throw 0;t.remove();fee=j.answer.includes('ucret-hesaplama');add('b',j.answer);hist.push({role:'assistant',content:j.answer})}
 catch(e){t.remove();hist.pop();add('b',T('Şu anda yanıt veremiyorum. Lütfen “Görüşme talep edin” düğmesiyle bilgilerinizi bırakın; size dönüş yapalım.','I cannot answer right now. Please use “Request a consultation” and we will get back to you.'))}
-busy=false;mainChips()}
+busy=false;mainChips(fee)}
 function lead(){
 if(document.getElementById('ld'))return;cc.innerHTML='';
 add('b',T('Elbette. Bilgilerinizi bırakın, ofisimiz e-posta ile size dönüş yapsın. Daha ayrıntılı değerlendirme için vekâlet verilmesi veya randevu oluşturulması gerekir.','Of course. Leave your details and our office will reply by email. A more detailed assessment requires a power of attorney or an appointment.'));
